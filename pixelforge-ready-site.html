@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PixelForge creates clean social media graphics, promotional posters, digital menus and simple websites.">
+  <meta name="theme-color" content="#080d19">
+  <title>PixelForge | Digital Design Studio</title>
+  <style>
+    :root {
+      --bg: #080d19;
+      --panel: #101a2b;
+      --panel2: #121f33;
+      --text: #f4f7ff;
+      --muted: #aab6ca;
+      --blue: #55a8ff;
+      --cyan: #77e0ed;
+      --line: rgba(166,195,232,.16);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: radial-gradient(circle at 80% 0%, #142d4d 0, transparent 34%), var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(8,13,25,.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 900; letter-spacing: .13em; font-size: 1.05rem; }
+    .brand span { color: var(--blue); }
+    nav { display: flex; align-items: center; gap: 23px; flex-wrap: wrap; }
+    nav a { color: var(--muted); font-size: .9rem; }
+    nav a:hover { color: white; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 10px; background: linear-gradient(100deg, var(--blue), var(--cyan)); color: #07111f; font-weight: 800; border: 0; }
+    .btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    .hero { padding: 104px 0 86px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 50px; align-items: center; }
+    .eyebrow { color: var(--cyan); font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.4rem); line-height: .99; letter-spacing: -.055em; margin: 18px 0 22px; }
+    .gradient { background: linear-gradient(90deg, #63b5ff, #8be5ec); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { max-width: 610px; color: var(--muted); font-size: 1.1rem; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .hero-card { border: 1px solid var(--line); background: linear-gradient(145deg, rgba(29,54,86,.85), rgba(13,22,38,.9)); border-radius: 24px; padding: 25px; box-shadow: 0 24px 80px rgba(0,0,0,.25); }
+    .hero-card-top { display: flex; justify-content: space-between; color: var(--muted); font-size: .78rem; }
+    .orb { width: 150px; height: 150px; margin: 32px auto; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b9f6ff, #56aaff 35%, #214b86 68%, #0c1b32); box-shadow: 0 0 75px rgba(85,168,255,.3); }
+    .stat-row { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .stat { background: rgba(5,12,24,.45); border: 1px solid var(--line); border-radius: 13px; padding: 13px; }
+    .stat strong { display: block; font-size: .95rem; }
+    .stat small { color: var(--muted); }
+    section { padding: 78px 0; }
+    .section-head { max-width: 650px; margin-bottom: 32px; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.04em; margin: 10px 0 13px; }
+    .section-head p, .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; }
+    .card { background: linear-gradient(160deg, rgba(20,33,54,.95), rgba(12,20,34,.95)); border: 1px solid var(--line); border-radius: 17px; padding: 22px; }
+    .icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: var(--cyan); background: rgba(85,168,255,.12); font-size: 1.2rem; margin-bottom: 17px; }
+    h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .card p { color: var(--muted); margin: 0; font-size: .93rem; }
+    .price-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .price-card { position: relative; }
+    .price { font-size: 2rem; font-weight: 900; margin: 13px 0 4px; letter-spacing: -.04em; }
+    .price small { font-size: .85rem; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+    ul { padding-left: 19px; color: var(--muted); }
+    li { margin: 7px 0; }
+    .note { font-size: .83rem; color: var(--muted); margin-top: 18px; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; counter-reset: step; }
+    .step { counter-increment: step; }
+    .step .number { color: var(--cyan); font-size: .8rem; font-weight: 900; letter-spacing: .15em; }
+    .work-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .sample { min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
+    .sample::after { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; right: -45px; bottom: -65px; background: radial-gradient(circle at 35% 35%, rgba(130,220,255,.55), rgba(47,112,190,.08) 70%); }
+    .sample > * { position: relative; z-index: 1; }
+    .sample .label { color: var(--cyan); font-size: .75rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 800; }
+    .sample strong { font-size: 1.5rem; max-width: 230px; line-height: 1.12; }
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; align-items: start; }
+    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(110deg, rgba(29,64,101,.8), rgba(15,25,42,.9)); }
+    .contact-box p { color: var(--muted); margin-bottom: 0; }
+    .email { color: var(--cyan); overflow-wrap: anywhere; }
+    footer { padding: 28px 0 42px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .disclaimer { margin-top: 13px; max-width: 850px; font-size: .78rem; color: #8795aa; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; padding-top: 72px; }
+      .grid { grid-template-columns: repeat(2,1fr); }
+      .price-grid, .steps, .work-grid, .about { grid-template-columns: 1fr; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(var(--max), calc(100% - 28px)); }
+      .nav { align-items: flex-start; flex-direction: column; padding: 15px 0; gap: 10px; }
+      nav { gap: 13px; }
+      nav a { font-size: .82rem; }
+      .grid { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">PIXEL<span>FORGE</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#services">Services</a><a href="#work">Portfolio</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow">Digital design studio · UAE concept</div>
+      <h1>Make your brand<br>look <span class="gradient">the part.</span></h1>
+      <p class="lead">Clean, modern digital designs for small businesses. From social posts to simple websites, PixelForge helps ideas look clear, consistent and ready to share.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
+        <a class="btn secondary" href="#work">View sample work</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="PixelForge studio overview">
+      <div class="hero-card-top"><span>PIXELFORGE / STUDIO</span><span>01 — 04</span></div>
+      <div class="orb"></div>
+      <div class="stat-row">
+        <div class="stat"><strong>Social design</strong><small>Posts & promotions</small></div>
+        <div class="stat"><strong>Web basics</strong><small>Simple one-page sites</small></div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What we make</div>
+        <h2>Design that gets straight to the point.</h2>
+        <p>Focused creative services for businesses that need a clean, consistent online presence.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="icon">▧</div><h3>Social media designs</h3><p>Branded posts and story graphics for promotions, announcements and everyday content.</p></article>
+        <article class="card"><div class="icon">✳</div><h3>Promotional posters</h3><p>Clear, eye-catching artwork for offers, events, launches and seasonal campaigns.</p></article>
+        <article class="card"><div class="icon">⌘</div><h3>Simple websites</h3><p>Clean starter websites with key information, service details and a contact link.</p></article>
+        <article class="card"><div class="icon">▤</div><h3>Digital menus</h3><p>Easy-to-read digital menus designed for cafés, food spots and small businesses.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Portfolio direction</div>
+        <h2>Built around real-world needs.</h2>
+        <p>These are sample project categories. Concept artwork is for demonstration only and is not affiliated with any business shown or referenced.</p>
+      </div>
+      <div class="work-grid">
+        <article class="card sample"><span class="label">01 / Café concept</span><strong>A fresh look for the daily coffee run.</strong><span class="muted">Social promotion · Concept</span></article>
+        <article class="card sample"><span class="label">02 / Barber concept</span><strong>Sharp visuals. Clear appointments.</strong><span class="muted">Offer poster · Concept</span></article>
+        <article class="card sample"><span class="label">03 / Auto care concept</span><strong>Make every detail stand out.</strong><span class="muted">Service promotion · Concept</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Starter price guide</div>
+        <h2>Simple starting points.</h2>
+        <p>Indicative portfolio pricing in AED. Final scope, timing and any paid work must be reviewed and approved by a parent or guardian before an order is accepted.</p>
+      </div>
+      <div class="price-grid">
+        <article class="card price-card">
+          <div class="eyebrow">Social starter</div><h3>5 social media designs</h3>
+          <div class="price">AED 75</div>
+          <ul><li>5 static post designs</li><li>One visual style</li><li>One revision round</li><li>PNG delivery</li></ul>
+        </article>
+        <article class="card price-card">
+          <div class="eyebrow">Social bundle</div><h3>10 social media designs</h3>
+          <div class="price">AED 130</div>
+          <ul><li>10 static post designs</li><li>Consistent brand styling</li><li>One revision round</li><li>PNG delivery</li></ul>
+        </article>
+        <article class="card price-card">
+          <div class="eyebrow">Single design</div><h3>Promotional poster</h3>
+          <div class="price">AED 40</div>
+          <ul><li>One poster design</li><li>One supplied offer or message</li><li>One revision round</li><li>PNG delivery</li></ul>
+        </article>
+      </div>
+      <p class="note">Digital menus and websites are quoted only after the requirements are understood. Prices are examples, not a binding offer. Printing, paid stock assets, hosting, domains and extra revisions are not included.</p>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How it works</div>
+        <h2>A clear process. No guesswork.</h2>
+      </div>
+      <div class="steps">
+        <article class="card step"><div class="number">STEP 01</div><h3>Share the brief</h3><p class="muted">Describe the business, the goal, the wording and any brand colours or references.</p></article>
+        <article class="card step"><div class="number">STEP 02</div><h3>Review the concept</h3><p class="muted">A draft is prepared for feedback. Changes are kept within the agreed scope.</p></article>
+        <article class="card step"><div class="number">STEP 03</div><h3>Final files</h3><p class="muted">Once approved, the final design files are organised and delivered digitally.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <div class="eyebrow">About PixelForge</div>
+        <h2>Small details. Strong first impressions.</h2>
+      </div>
+      <div class="muted">
+        <p>PixelForge is a digital design project focused on making useful, modern creative work for small businesses. The goal is simple: clear communication, consistent visuals and designs that work across digital platforms.</p>
+        <p>We keep projects focused, explain what is included and make sure expectations are clear before work begins.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <div class="eyebrow">Project enquiries</div>
+          <h2>Have an idea? Let's map it out.</h2>
+          <p>For portfolio enquiries and project discussions, email PixelForge.</p>
+          <p class="email">dommamansour@gmail.com</p>
+        </div>
+        <a class="btn" href="mailto:dommamansour@gmail.com?subject=PixelForge%20Project%20Enquiry&body=Hi%20PixelForge%2C%0A%0AI%27d%20like%20to%20discuss%20a%20design%20project.%0A%0AProject%20type%3A%0ABusiness%20or%20brand%3A%0AWhat%20I%20need%3A%0A%0AThank%20you.">Email PixelForge ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row"><span class="brand">PIXEL<span>FORGE</span></span><span>Digital design studio concept · UAE</span><span>© <span id="year">2026</span> PixelForge</span></div>
+    <p class="disclaimer">PixelForge is presented as a portfolio project. This website does not take payments or confirm bookings. Any commercial activity, agreements, pricing and customer communication must be reviewed and handled with a parent or guardian and in line with applicable UAE requirements.</p>
+  </div>
+</footer>
+</body>
+</html>
